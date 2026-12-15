@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compta Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
+header{background:#102b50;color:white;padding:24px 18px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#d6e4f5}
+main{padding:16px;max-width:700px;margin:auto}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 9px #0000000c}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{font-size:12px;color:#68758a}
+.amount{font-size:21px;font-weight:bold;margin-top:9px}
+.green{color:#07834e}.red{color:#d13b42}
+h2{font-size:18px;margin:4px 0 15px}
+input,button{width:100%;padding:13px;border-radius:9px;font-size:15px}
+input{border:1px solid #d5dce7;margin:6px 0 12px;background:white}
+button{border:0;background:#126bba;color:white;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+.secondary{background:#e8eef7;color:#17395f}
+.item{padding:12px 0;border-bottom:1px solid #edf0f4;display:flex;justify-content:space-between;gap:8px}
+small{color:#68758a}
+footer{text-align:center;color:#7b8798;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Compta Pro</h1>
+<p>Votre gestion financière simplifiée</p>
+</header>
+<main>
+<div class="cards">
+<div class="card"><div class="metric">Chiffre d'affaires</div><div class="amount green" id="sales">0 FCFA</div></div>
+<div class="card"><div class="metric">Dépenses</div><div class="amount red" id="expenses">0 FCFA</div></div>
+<div class="card"><div class="metric">Bénéfice</div><div class="amount" id="profit">0 FCFA</div></div>
+<div class="card"><div class="metric">Nombre de ventes</div><div class="amount" id="count">0</div></div>
+</div>
+<div class="card">
+<h2>Enregistrer une vente</h2>
+<input id="saleName" placeholder="Nom du produit">
+<input id="saleAmount" type="number" min="1" placeholder="Montant en FCFA">
+<button onclick="addSale()">Ajouter la vente</button>
+</div>
+<div class="card">
+<h2>Enregistrer une dépense</h2>
+<input id="expenseName" placeholder="Motif de la dépense">
+<input id="expenseAmount" type="number" min="1" placeholder="Montant en FCFA">
+<button onclick="addExpense()">Ajouter la dépense</button>
+</div>
+<div class="card">
+<h2>Dernières opérations</h2>
+<div id="history"><small>Aucune opération enregistrée.</small></div>
+</div>
+<footer>Compta Pro © 2026 — Gestion simple et efficace</footer>
+</main>
+<script>
+let sales=0,expenses=0,count=0;
+const money=n=>n.toLocaleString('fr-FR')+' FCFA';
+function update(){
+document.getElementById('sales').textContent=money(sales);
+document.getElementById('expenses').textContent=money(expenses);
+document.getElementById('profit').textContent=money(sales-expenses);
+document.getElementById('profit').className='amount '+(sales-expenses>=0?'green':'red');
+document.getElementById('count').textContent=count;
+}
+function addRow(label,amount,type){
+const history=document.getElementById('history');
+if(count===1)history.innerHTML='';
+const row=document.createElement('div');row.className='item';
+const name=document.createElement('span');name.textContent=label;
+const value=document.createElement('strong');value.textContent=(type==='sale'?'+':'-')+money(amount);value.className=type==='sale'?'green':'red';
+row.append(name,value);history.prepend(row);
+}
+function addSale(){
+const name=document.getElementById('saleName').value.trim();
+const amount=Number(document.getElementById('saleAmount').value);
+if(!name||!Number.isFinite(amount)||amount<=0){alert('Entre un produit et un montant valide.');return}
+sales+=amount;count++;addRow(name,amount,'sale');update();
+document.getElementById('saleName').value='';
+document.getElementById('saleAmount').value='';
+}
+function addExpense(){
+const name=document.getElementById('expenseName').value.trim();
+const amount=Number(document.getElementById('expenseAmount').value);
+if(!name||!Number.isFinite(amount)||amount<=0){alert('Entre un motif et un montant valide.');return}
+expenses+=amount;count++;addRow(name,amount,'expense');update();
+document.getElementById('expenseName').value='';
+document.getElementById('expenseAmount').value='';
+}
+update();
+</script>
+</body>
+  </html>
