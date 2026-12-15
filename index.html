@@ -93,5 +93,38 @@ document.getElementById('expenseAmount').value='';
 }
 update();
 </script>
+  
+function saveData() {
+  localStorage.setItem('comptaProData', JSON.stringify({
+    sales: sales,
+    expenses: expenses,
+    count: count,
+    history: document.getElementById('history').innerHTML
+  }));
+}
+
+const savedData = localStorage.getItem('comptaProData');
+
+if (savedData) {
+  const data = JSON.parse(savedData);
+  sales = data.sales;
+  expenses = data.expenses;
+  count = data.count;
+  document.getElementById('history').innerHTML = data.history;
+  update();
+}
+
+const oldAddSale = addSale;
+addSale = function() {
+  oldAddSale();
+  saveData();
+};
+
+const oldAddExpense = addExpense;
+addExpense = function() {
+  oldAddExpense();
+  saveData();
+};
+
 </body>
   </html>
